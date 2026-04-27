@@ -1,0 +1,29 @@
+Criação do banco de dados:
+use redefasfood
+
+Criando a primeira collection:
+db.produtos.insertOne ({ nome: "Hambúrguer Clássico", preco: 15.90, categoria: "sanduíche", ingredientes: ["pão", "carne", "alface", "tomate"]})
+db.produtos.insertOne ({ nome: "Batata Frita", preco: 8.50, categoria: "acompanhamento", tamanho: "média"})
+db.produtos.insertOne ({ nome: "Milk Shake de Chocolate", preco: 12.00, categoria: "bebida"})
+
+
+Criando a segunda collection:
+db.lojas.insertOne ({ nome: "Burger Rápido - Centro", endereco: "Av. Parque São Jorge, 1910", telefone: "(11) 9999-8888", gerente: "Matheus Bidu" })
+db.lojas.insertOne ({ nome: "Burger Rápido - Leste", endereco: "Rua de Itaquera, 2015", telefone: "(11) 7777-6666", gerente: "Rodrigop Garro" })
+db.lojas.insertOne ({ nome: "Burger Rápido - Sul", endereco: "Rua Fiel Torcida, 2025", telefone: "(11) 33333-4444", gerente: "Fernando Diniz" })
+
+Encontrar todos os dados inseridos na  primeira collection:
+db.produtos.find().pretty()
+db.lojas.find().pretty()
+
+Realizando backup
+mongodump -d redefastfood -o redefasfood
+
+Excluindo o banco de dados:
+db.dropDatabase()
+
+Restaurando o banco de dados via buckup com o restore:
+mongorestore redefasfood
+
+Excluindo o banco de dados novamente:
+db.dropDatabase()
